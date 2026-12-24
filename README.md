@@ -1,12 +1,12 @@
 # DotKtX.Serialization
 
 A CLR port of `kotlinx.serialization` **1.13.0** (core and JSON) for DotKt, built from Kotlin MPP sources
-with `DotKt.Sdk.Mpp` **0.9.42-beta4**. It is the first DotKtX port that relies on DotKt compiler-plugin support
+with `DotKt.Sdk.Mpp` **0.9.42-rc1**. It is the first DotKtX port that relies on DotKt compiler-plugin support
 (`DotKtCompilerPlugin`, available since 0.9.27): `@Serializable` classes are processed by the stock Kotlin
 serialization compiler plugin running inside kotc.
 
 As upstream publishes `kotlinx-serialization-core` and `kotlinx-serialization-json` from one repository,
-this repository produces two packages with one shared version (`0.1.1-beta4+1.13.0`, experimental):
+this repository produces two packages with one shared version (`0.1.1-rc1+1.13.0`, experimental):
 
 | Package (= assembly) | Upstream module | Contents |
 |---|---|---|
@@ -17,7 +17,7 @@ The Kotlin packages remain `kotlinx.serialization` and `kotlinx.serialization.js
 reference is enough:
 
 ```xml
-<PackageReference Include="DotKtX.Serialization.Json" Version="0.1.1-beta4" />
+<PackageReference Include="DotKtX.Serialization.Json" Version="0.1.1-rc1" />
 ```
 
 Core's `buildTransitive` props register the bundled compiler plugin, so every project that sees Core
@@ -41,7 +41,7 @@ Formats other than JSON (CBOR, ProtoBuf, Properties, HOCON) are not ported.
 
 | JAR | Source | Purpose |
 |---|---|---|
-| `kotlin-serialization-compiler-plugin-embeddable-2.4.21.jar` | Maven Central, SHA-256 pinned in `eng/SerializationCompilerPlugin.targets` | Upstream plugin; must match the Kotlin compiler embedded in DotKt.Toolchain (2.4.21) |
+| `kotlin-serialization-compiler-plugin-embeddable-2.5.0.jar` | Maven Central, SHA-256 pinned in `eng/SerializationCompilerPlugin.targets` | Upstream plugin; must match the Kotlin compiler embedded in DotKt.Toolchain (2.5.0) |
 
 Licensing of the bundled JAR and ported sources is listed in `THIRD-PARTY-NOTICES.md` (packed with
 `LICENSE.txt` and `NOTICE.txt`). Update it whenever a bundled component or its version changes.
