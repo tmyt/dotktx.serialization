@@ -1,6 +1,6 @@
 <Project>
   <PropertyGroup>
-    <TargetFramework>net10.0</TargetFramework>
+    <TargetFramework>net8.0</TargetFramework>
     <Nullable>disable</Nullable>
     <IsPackable>false</IsPackable>
     <!-- Keep generated files outside source sets and isolate each project's intermediates. -->
@@ -9,7 +9,7 @@
     <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages/</PackageOutputPath>
 
     <!-- Core and Json ship together under one version; the build metadata names the upstream release. -->
-    <DotKtXSerializationVersion>0.1.2</DotKtXSerializationVersion>
+    <DotKtXSerializationVersion>0.1.3-rc2</DotKtXSerializationVersion>
     <KotlinxSerializationVersion>1.13.0</KotlinxSerializationVersion>
   </PropertyGroup>
 </Project>

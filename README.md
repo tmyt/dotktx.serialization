@@ -1,12 +1,12 @@
 # DotKtX.Serialization
 
 A CLR port of `kotlinx.serialization` **1.13.0** (core and JSON) for DotKt, built from Kotlin MPP sources
-with `DotKt.Sdk.Mpp` **0.9.43**. It is the first DotKtX port that relies on DotKt compiler-plugin support
+with `DotKt.Sdk.Mpp` **0.9.44-rc2**. It is the first DotKtX port that relies on DotKt compiler-plugin support
 (`DotKtCompilerPlugin`, available since 0.9.27): `@Serializable` classes are processed by the stock Kotlin
 serialization compiler plugin running inside kotc.
 
 As upstream publishes `kotlinx-serialization-core` and `kotlinx-serialization-json` from one repository,
-this repository produces two packages with one shared version (`0.1.2+1.13.0`, experimental):
+this repository produces two packages with one shared version (`0.1.3-rc2+1.13.0`, experimental):
 
 | Package (= assembly) | Upstream module | Contents |
 |---|---|---|
@@ -17,12 +17,12 @@ The Kotlin packages remain `kotlinx.serialization` and `kotlinx.serialization.js
 reference is enough:
 
 ```xml
-<PackageReference Include="DotKtX.Serialization.Json" Version="0.1.2" />
+<PackageReference Include="DotKtX.Serialization.Json" Version="0.1.3-rc2" />
 ```
 
 Core's `buildTransitive` props register the bundled compiler plugin, so every project that sees Core
-(directly or through Json) runs it. Both packages depend on the exact `DotKt.Stdlib` version they were
-built with (DotKt 0.9.x has no stable ABI).
+(directly or through Json) runs it. Both packages target `net8.0`, run on .NET 8 or newer, and depend on
+the exact `DotKt.Stdlib` version they were built with (DotKt 0.9.x has no stable ABI).
 
 ## Status
 
@@ -84,13 +84,13 @@ upstream/                                    optional reference clone, not neede
 ## Build, verify and pack
 
 Requires .NET SDK 10 or 11, Java 21+ on `PATH`, and network access to Maven
-Central for the first build.
+Central for the first build. Running the tests also requires the .NET 8 runtime.
 
 ```bash
 bash scripts/build.sh            # Core and Json
 bash scripts/verify.sh           # functional tests
 bash scripts/pack.sh             # both packages
-bash scripts/verify-packages.sh  # tests/json against the packages, restored into a fresh cache
+bash scripts/verify-packages.sh  # tests/json against the packages, restored into a fresh cache, on .NET 8 and .NET 10
 ```
 
-DLLs are written to `artifacts/bin/<project>/Release/net10.0/`, packages to `artifacts/packages/`.
+DLLs are written to `artifacts/bin/<project>/Release/net8.0/`, packages to `artifacts/packages/`.
