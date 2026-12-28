@@ -17,7 +17,7 @@ The Kotlin packages remain `kotlinx.serialization` and `kotlinx.serialization.js
 package reference from NuGet.org is enough:
 
 ```xml
-<PackageReference Include="DotKtX.Serialization.Json" Version="0.1.3" />
+<PackageReference Include="DotKtX.Serialization.Json" Version="[0.1.3]" />
 ```
 
 Core's `buildTransitive` props register the bundled compiler plugin, so every project that sees Core
