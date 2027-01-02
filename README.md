@@ -22,7 +22,7 @@ package reference from NuGet.org is enough:
 
 Core's `buildTransitive` props register the bundled compiler plugin, so every project that sees Core
 (directly or through Json) runs it. Both packages target `net8.0`, run on .NET 8 or newer, and depend on
-the exact `DotKt.Stdlib` version they were built with (DotKt 0.9.x has no stable ABI).
+a `DotKt.Stdlib` version at least as new as the one they were built with.
 
 ## Status
 
