@@ -21,8 +21,9 @@ package reference from NuGet.org is enough:
 ```
 
 Core's `buildTransitive` props register the bundled compiler plugin, so every project that sees Core
-(directly or through Json) runs it. Both packages target `net8.0`, run on .NET 8 or newer, and depend on
-a `DotKt.Stdlib` version at least as new as the one they were built with.
+(directly or through Json) runs it. Both packages target `net8.0` and run on .NET 8 or newer.
+Packages built from this source use a direct `DotKt.Stdlib` version floor. Published versions and
+transitive dependencies may still impose exact pins; DotKt 0.9.x does not guarantee a stable ABI.
 
 ## Status
 
