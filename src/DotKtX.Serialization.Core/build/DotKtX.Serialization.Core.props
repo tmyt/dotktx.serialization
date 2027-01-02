@@ -1,6 +1,13 @@
 <Project>
   <!-- Run the bundled kotlinx.serialization compiler plugin in every project that sees this package. -->
+  <PropertyGroup>
+    <_DotKtXSerializationCompilerVersion>2.5.0</_DotKtXSerializationCompilerVersion>
+  </PropertyGroup>
   <ItemGroup>
-    <DotKtCompilerPlugin Include="$(MSBuildThisFileDirectory)../tools/kotlin-serialization-compiler-plugin-embeddable-2.5.0.jar" />
+    <DotKtCompilerPlugin Include="$(MSBuildThisFileDirectory)../tools/kotlin-serialization-compiler-plugin-embeddable-$(_DotKtXSerializationCompilerVersion).jar" />
   </ItemGroup>
+  <Target Name="DotKtXCheckSerializationCompilerVersion" BeforeTargets="DotKtComputeCompileOptions">
+    <Error Condition="'$(DotKtKotlinVersion)' != '' and '$(_DotKtXSerializationCompilerVersion)' != '$(DotKtKotlinVersion)'"
+           Text="The serialization compiler plugin in DotKtX.Serialization.Core needs Kotlin $(_DotKtXSerializationCompilerVersion), but this DotKt SDK embeds Kotlin $(DotKtKotlinVersion). Use a serialization package built for this SDK." />
+  </Target>
 </Project>
